@@ -1,0 +1,91 @@
+/* app/globals.css */
+@import "tailwindcss";
+@source "../app/**/*.{ts,tsx}";
+@source "../components/**/*.{ts,tsx}";
+
+@layer base {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: #f87171 #090909;
+  }
+
+  body {
+    background-color: #090909;
+    color: #ffffff;
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .font-serif {
+    font-family: "Playfair Display", "Cormorant Garamond", ui-serif, Georgia, serif;
+  }
+  .font-editorial {
+    font-family: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  }
+  .font-script {
+    font-family: "Caveat", cursive;
+  }
+}
+
+/* Website Global Light Red Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #090909;
+}
+::-webkit-scrollbar-thumb {
+  background: #f87171;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ef4444;
+}
+
+/* Thin Theme Red Scrollbar for Dramas Carousel */
+.drama-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #e11d2b #18181b;
+}
+.drama-scrollbar::-webkit-scrollbar {
+  height: 4px;
+}
+.drama-scrollbar::-webkit-scrollbar-track {
+  background: #18181b;
+  border-radius: 9999px;
+}
+.drama-scrollbar::-webkit-scrollbar-thumb {
+  background: #e11d2b;
+  border-radius: 9999px;
+}
+.drama-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #ff3b49;
+}
+
+/* Smooth Blur & Ease-In-Out Tab Transition */
+@keyframes blurReveal {
+  0% {
+    opacity: 0;
+    filter: blur(14px);
+    transform: translateY(10px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-blur-reveal {
+  animation: blurReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
